@@ -17,6 +17,7 @@ This document records what was asked, what was decided, why, and what followed.
 | [7](#entry-feat-lifecycle-let-the-product-owner-talk-freely-before-directed-questio) | 2026-11-26 | feat(lifecycle): let the product owner talk freely before directed questions | product | Put an open "Any more thoughts?" loop before the directed questions, and keep the PO's words as an append-only last section of the vision. |
 | [8](#entry-feat-lifecycle-architect-baseline-and-deployment-questions-derived-from) | 2026-11-26 | feat(lifecycle): architect baseline and deployment questions derived from behaviours | product | Carry the house standard to people who do not have it. A per-repo `docs/architecture-baseline.md`, seeded for stack dotnet and then owned by the repo, holds the standard. |
 | [9](#entry-fix-lifecycle-analyst-review-probes-for-gaps-instead-of-offering-accepta) | 2026-11-29 | fix(lifecycle): analyst review probes for gaps instead of offering acceptance | product | Make the review a search for what is missing. |
+| [10](#entry-rename-to-pencils-down-and-frame-the-repo-around-pencils-down) | 2026-11-29 | Rename to pencils-down and frame the repo around Pencils Down | product | Rename the repository, marketplace and plugin to `pencils-down`, and lead the README and `AGENTS.md` with Pencils Down rather than the baseline. |
 
 ---
 
@@ -277,5 +278,31 @@ Analyst reviews take longer and draw out more from the user. The PO vision revie
 ---
 
 AI-Fingerprint: sha256:ba7c389ffccf
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+
+<a id="entry-rename-to-pencils-down-and-frame-the-repo-around-pencils-down"></a>
+
+## Entry 10 — 2026-11-29 — Rename to pencils-down and frame the repo around Pencils Down
+
+*Kind: product. Status: accepted.*
+
+## Context
+
+The repository has to be acceptable in a corporate environment, where a vendor-named repo (`claude-plugins`) and personal identifiers (`james-plugins`, `james-init-repo`) are a problem. The repo also described itself as a baseline installer, but its purpose is Pencils Down: gated feature delivery where the agent stops at every phase and increment boundary. Everything else in the baseline exists to support that.
+
+## Decision
+
+Rename the repository, marketplace and plugin to `pencils-down`, and lead the README and `AGENTS.md` with Pencils Down rather than the baseline. `pencils-down-workflow` was rejected: "workflow" reads as a GitHub Actions workflow, and the bare name says enough. Renaming only the repository was also rejected, because the install identifiers are what people see.
+
+## Consequences
+
+Existing installs must re-add the marketplace under the new name. The ontology namespace IRI changes; nothing outside this repository references it. The local checkout folder and the `init-repo` skill's description (which still says "James's standard baseline" and names EventBooking and JointBooking) are left as they are for now.
+
+---
+
+AI-Fingerprint: sha256:210b1c259b51
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
