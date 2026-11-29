@@ -1,6 +1,6 @@
 {
   "ontologyPath": "docs/ontology.md",
-  "namespaceUri": "https://ontology.example/claude-plugins#",
+  "namespaceUri": "https://ontology.example/pencils-down#",
   "sections": {
     "required": ["Entities", "Enums", "Relationships", "Business Rules & Invariants"],
     "optional": ["External Systems", "Subsystems", "Aggregate Roots", "Value Objects", "Domain Events", "Use Cases"]

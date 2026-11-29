@@ -1,4 +1,4 @@
-# claude-plugins — Application Ontology
+# pencils-down — Application Ontology
 
 <!-- GENERATED FROM ontology.ttl. Edit that file, not this one. -->
 
@@ -32,8 +32,8 @@ error.
 
 | Name | Properties | Description |
 | --- | --- | --- |
-| `Marketplace` | `name`, `owner`, `plugins` | The Claude Code plugin marketplace this repository is, declared in `.claude-plugin/marketplace.json` (name `james-plugins`). |
-| `Plugin` | `name`, `version`, `description`, `author`, `source` | An installable Claude Code plugin listed by the `Marketplace`, declared in `.claude-plugin/plugin.json` (name `james-init-repo`). |
+| `Marketplace` | `name`, `owner`, `plugins` | The Claude Code plugin marketplace this repository is, declared in `.claude-plugin/marketplace.json` (name `pencils-down`). |
+| `Plugin` | `name`, `version`, `description`, `author`, `source` | An installable Claude Code plugin listed by the `Marketplace`, declared in `.claude-plugin/plugin.json` (name `pencils-down`). |
 | `Skill` | `name`, `description` | A Claude Code skill shipped by a `Plugin`: a `SKILL.md` plus its `assets/` and `scripts/`. The only plugin skill today is `init-repo`; the persona skills belong to the `LifecycleKit` and are copied into each `TargetRepository` instead of being loaded from the plugin. |
 | `TargetRepository` | `path`, `name`, `description`, `owner`, `stack` | The local git repository the `Baseline` is applied to (the `--target` of `init-files.mjs`), and its `GitHub` counterpart (the `--repo` of `apply-github-settings.sh`). |
 | `Baseline` |  | The standard set of pieces applied to a `TargetRepository`: `SteeringFile` and `PointerFile`s, `ProjectNarrative`, `OntologyKit`, the AI-fingerprint check, the .NET build workflow (for `Stack` dotnet only), the `ArchitectureBaseline` (for `Stack` dotnet only), CODEOWNERS, the `LifecycleKit`, and the `GitHub` settings. |

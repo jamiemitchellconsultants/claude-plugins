@@ -1,9 +1,9 @@
-@prefix : <https://ontology.example/claude-plugins#> .
+@prefix : <https://ontology.example/pencils-down#> .
 @prefix kit: <https://ontology-kit.dev/schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-: kit:projectName "claude-plugins" .
+: kit:projectName "pencils-down" .
 
 :GitHub a owl:Class ;
     rdfs:subClassOf kit:ExternalSystem ;
@@ -26,7 +26,7 @@
 :Marketplace a owl:Class ;
     rdfs:subClassOf kit:Entity ;
     rdfs:label "Marketplace" ;
-    rdfs:comment "The Claude Code plugin marketplace this repository is, declared in `.claude-plugin/marketplace.json` (name `james-plugins`)." ;
+    rdfs:comment "The Claude Code plugin marketplace this repository is, declared in `.claude-plugin/marketplace.json` (name `pencils-down`)." ;
     kit:hasProperty "name" ;
     kit:hasProperty "owner" ;
     kit:hasProperty "plugins" ;
@@ -35,7 +35,7 @@
 :Plugin a owl:Class ;
     rdfs:subClassOf kit:Entity ;
     rdfs:label "Plugin" ;
-    rdfs:comment "An installable Claude Code plugin listed by the `Marketplace`, declared in `.claude-plugin/plugin.json` (name `james-init-repo`)." ;
+    rdfs:comment "An installable Claude Code plugin listed by the `Marketplace`, declared in `.claude-plugin/plugin.json` (name `pencils-down`)." ;
     kit:hasProperty "name" ;
     kit:hasProperty "version" ;
     kit:hasProperty "description" ;

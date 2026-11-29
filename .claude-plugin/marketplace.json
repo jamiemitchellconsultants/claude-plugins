@@ -1,11 +1,11 @@
 {
-  "name": "james-plugins",
+  "name": "pencils-down",
   "owner": { "name": "James Mitchell" },
   "plugins": [
     {
-      "name": "james-init-repo",
+      "name": "pencils-down",
       "source": "./",
-      "description": "Standard repository baseline installer (/init-repo)."
+      "description": "Pencils Down: gated, stop-at-every-boundary feature delivery with AI agents, set up by /init-repo."
     }
   ]
 }

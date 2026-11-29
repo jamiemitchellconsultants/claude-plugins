@@ -1,16 +1,26 @@
-# james-init-repo
+# Pencils Down
 
-A Claude Code plugin marketplace that ships one plugin, `james-init-repo`. Its `/init-repo` skill
-sets up a repository with a standard baseline: agent instructions, a decision history, a
-vocabulary check, pull-request guards, branch protection, and a set of persona skills that take a
-feature from idea to acceptance.
+Pencils Down is a way of delivering features with AI coding agents. Work moves through gated
+phases (vision, behaviours, architecture, plan, build, acceptance), and the agent puts its pencil
+down at every boundary: when a phase is ready for review, and at the end of every build
+increment. Nothing starts until a person has accepted what came before it.
+
+This repository is a Claude Code plugin marketplace that ships one plugin, `pencils-down`. Its
+`/init-repo` skill sets up a repository for Pencils Down. It installs the persona skills that
+take a feature from idea to acceptance and the gate that enforces their order. It also adds the
+pieces that support them: agent instructions, a decision history, a vocabulary check,
+pull-request guards and branch protection.
 
 ## Install
 
 ```
-/plugin marketplace add jamiemitchellconsultants/claude-plugins
-/plugin install james-init-repo@james-plugins
+/plugin marketplace add jamiemitchellconsultants/pencils-down
+/plugin install pencils-down@pencils-down
 ```
+
+Installed under the old names (`james-init-repo@james-plugins` from
+`jamiemitchellconsultants/claude-plugins`)? Remove that marketplace with
+`/plugin marketplace remove james-plugins`, then run the two commands above.
 
 Needs `node` and an authenticated `gh` on the machine.
 
