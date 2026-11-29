@@ -16,6 +16,7 @@ This document records what was asked, what was decided, why, and what followed.
 | [6](#entry-feat-lifecycle-spec-kit-ideas-as-guidance-feature-analyze-quality-attrib) | 2026-11-24 | feat(lifecycle): Spec Kit ideas as guidance: feature-analyze, quality attributes, priority | product | Adopt the ideas as guidance, with no enforcement. - The consistency review is an advisory skill (`feature-analyze`), run when wanted and suggested once at the architect checkpoint. |
 | [7](#entry-feat-lifecycle-let-the-product-owner-talk-freely-before-directed-questio) | 2026-11-26 | feat(lifecycle): let the product owner talk freely before directed questions | product | Put an open "Any more thoughts?" loop before the directed questions, and keep the PO's words as an append-only last section of the vision. |
 | [8](#entry-feat-lifecycle-architect-baseline-and-deployment-questions-derived-from) | 2026-11-26 | feat(lifecycle): architect baseline and deployment questions derived from behaviours | product | Carry the house standard to people who do not have it. A per-repo `docs/architecture-baseline.md`, seeded for stack dotnet and then owned by the repo, holds the standard. |
+| [9](#entry-fix-lifecycle-analyst-review-probes-for-gaps-instead-of-offering-accepta) | 2026-11-29 | fix(lifecycle): analyst review probes for gaps instead of offering acceptance | product | Make the review a search for what is missing. |
 
 ---
 
@@ -252,3 +253,29 @@ Carry the house standard to people who do not have it. A per-repo `docs/architec
 ## Consequences
 
 Every dotnet repo gets the baseline on its next full init-repo run, and every repo gets the new architect step on any run. Later improvements to the house baseline do not reach repos that already have the file, and `--skills-only` runs do not seed it. Features record departures from the baseline as ADRs, and a departure that recurs prompts an update to the baseline rather than another ADR. Still open: where Keycloak runs on AWS, how a shared service layer reconciles per-feature scaling choices, and whether feature-dev's walking skeleton should name the baseline explicitly.
+
+---
+
+<a id="entry-fix-lifecycle-analyst-review-probes-for-gaps-instead-of-offering-accepta"></a>
+
+## Entry 9 — 2026-11-29 — fix(lifecycle): analyst review probes for gaps instead of offering acceptance
+
+*Kind: product. Status: accepted.*
+
+## Context
+
+The analyst's review step said only "show the behaviours, take the user's steering, and regenerate them until they accept them". Because acceptance was the stated goal, the model presented each review as "accept, or steer?", which nudged users to accept. The draft is written from the vision alone, so the user usually knows things it misses.
+
+## Decision
+
+Make the review a search for what is missing. The analyst assumes its draft is incomplete, opens by naming the two or three weakest points (its own decisions most likely to be wrong, thin outcomes, edge cases with little evidence) and asks one open question only the user can answer. It never offers acceptance as an option and never presents a choice between accepting and steering. The phase ends only when the user says on their own that the behaviours are complete, or answers a probe with nothing to add. Rejected: keeping acceptance as a listed option but putting it last, since its being offered at all is what invites a quick yes.
+
+## Consequences
+
+Analyst reviews take longer and draw out more from the user. The PO vision review and the architect review still use the old "until they accept it" wording, and may need the same change later.
+
+---
+
+AI-Fingerprint: sha256:ba7c389ffccf
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
