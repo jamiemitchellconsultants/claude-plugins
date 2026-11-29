@@ -1,6 +1,6 @@
 {
-  "name": "james-init-repo",
+  "name": "pencils-down",
   "version": "1.0.0",
-  "description": "Initialise a repository with a standard baseline: AGENTS.md and agent pointer files, Project Narrative, ontology kit, AI-fingerprint PR check, .NET build workflow, CODEOWNERS and branch protection.",
+  "description": "Pencils Down: AI agents deliver a feature in gated phases and stop at every boundary for review. /init-repo sets a repository up for it: AGENTS.md and agent pointer files, the feature lifecycle skills and gate, Project Narrative, ontology kit, AI-fingerprint PR check, CODEOWNERS and branch protection.",
   "author": { "name": "James Mitchell" }
 }

@@ -10,7 +10,7 @@ file, not those.**
 
 ## What this repository is
 
-claude-plugins: Claude Code plugin marketplace; ships the /init-repo skill that applies James's standard repository baseline.
+pencils-down: Pencils Down, a way of delivering features with AI agents in gated phases that stop at every boundary for review. Ships as a Claude Code plugin marketplace whose /init-repo skill sets a repository up for it; every other piece of the baseline exists to support that.
 
 ## Git and review discipline
 
