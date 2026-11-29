@@ -96,3 +96,10 @@ test("user acceptance flow runs and records quality attribute checks", () => {
 test("analyst never pads the questions to five", () => {
   assert.match(section(readSkill("feature-analyst"), "## Work"), /at most five, the ones that would change the behaviours most/);
 });
+
+test("analyst review probes for gaps instead of offering acceptance", () => {
+  const work = section(readSkill("feature-analyst"), "## Work");
+  for (const needle of ["a hunt for what is missing, not a request for sign-off", "Do not offer accepting as an option", "Never present a choice between accepting and steering"]) {
+    assert.ok(work.includes(needle), needle);
+  }
+});
