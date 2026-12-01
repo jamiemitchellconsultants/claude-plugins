@@ -18,6 +18,7 @@ This document records what was asked, what was decided, why, and what followed.
 | [8](#entry-feat-lifecycle-architect-baseline-and-deployment-questions-derived-from) | 2026-11-26 | feat(lifecycle): architect baseline and deployment questions derived from behaviours | product | Carry the house standard to people who do not have it. A per-repo `docs/architecture-baseline.md`, seeded for stack dotnet and then owned by the repo, holds the standard. |
 | [9](#entry-fix-lifecycle-analyst-review-probes-for-gaps-instead-of-offering-accepta) | 2026-11-29 | fix(lifecycle): analyst review probes for gaps instead of offering acceptance | product | Make the review a search for what is missing. |
 | [10](#entry-rename-to-pencils-down-and-frame-the-repo-around-pencils-down) | 2026-11-29 | Rename to pencils-down and frame the repo around Pencils Down | product | Rename the repository, marketplace and plugin to `pencils-down`, and lead the README and `AGENTS.md` with Pencils Down rather than the baseline. |
+| [11](#entry-fix-lifecycle-use-github-rest-endpoints-in-cloud-sessions) | 2026-12-01 | fix(lifecycle): use GitHub REST endpoints in cloud sessions | product | Use GitHub REST endpoints through `gh api` for every adapter operation and for the issue and pull request commands in the shipped persona instructions. |
 
 ---
 
@@ -306,3 +307,25 @@ Existing installs must re-add the marketplace under the new name. The ontology n
 AI-Fingerprint: sha256:210b1c259b51
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+
+<a id="entry-fix-lifecycle-use-github-rest-endpoints-in-cloud-sessions"></a>
+
+## Entry 11 — 2026-12-01 — fix(lifecycle): use GitHub REST endpoints in cloud sessions
+
+*Kind: product. Status: accepted.*
+
+## Context
+
+Claude Code cloud sessions allow the GitHub REST API and block GraphQL. The lifecycle adapter used GitHub CLI commands backed by GraphQL, causing `status`, `gate`, `tick`, `handoff` and `park` to exit 1 in those sessions. Repositories inherit the adapter when they run init-repo.
+
+Reported in https://github.com/jamiemitchellconsultants/architecture-catalog/issues/9.
+
+## Decision
+
+Use GitHub REST endpoints through `gh api` for every adapter operation and for the issue and pull request commands in the shipped persona instructions. Read the issue timeline to find same-repository pull requests whose bodies contain a closing reference.
+
+## Consequences
+
+The lifecycle kit can use the same GitHub transport in local and REST-only cloud sessions. The adapter keeps the shapes consumed by `feature.mjs`. Repositories with an earlier copy can refresh the kit using the init-repo installer's `--skills-only` option.
