@@ -258,7 +258,7 @@ Steps:
 **Interfaces:**
 - Consumes: `classifyPr`, `evaluateGate` and `loadFeature`.
 - Produces `gate-pr --pr <n>`. It:
-  - loads the PR's body, files and labels with `gh pr view --json`;
+  - reads the PR's body and labels from `pulls/<n>` and its files from `pulls/<n>/files` via `gh api`;
   - exits `0` for a PR that isn't a phase PR, or one with the override label;
   - otherwise finds each affected feature, from the slugs (by matching parent markers) and from the `closes` numbers (by matching sub-issues);
   - works out which phase the PR is for;

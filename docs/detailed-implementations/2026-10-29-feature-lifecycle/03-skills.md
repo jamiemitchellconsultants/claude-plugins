@@ -272,12 +272,25 @@ When something outside this phase's job comes up, park it with the feature-park 
 **Full mode.**
 1. Work on a branch named `feature/<slug>/<phase>`.
 2. Commit the artefact, following the repo's AGENTS.md (its ontology checks run before every commit).
-3. Push, then open the pull request with `gh pr create --body-file <file>`. The body:
+3. Push, then open the pull request with the GitHub REST API. Use the pushed branch for `head`
+   and the repository's default branch for `base` so GitHub honors the closing reference.
+   Put the pull request body in a scratch file.
+
+   ```sh
+   gh api -X POST 'repos/{owner}/{repo}/pulls' \
+     -f "title=$pr_title" -f "head=$head_branch" -f "base=$base_branch" -F "body=@$pr_body_file"
+   ```
+
+   The body follows these rules.
    - starts with `Closes #<sub-issue>`;
    - carries the three Narrative sections, and the pull request gets the narrative-required label, whenever the phase made a decision (the vision, behaviours, architecture and plan phases always do);
    - ends with the AI-Fingerprint footer, computed as AGENTS.md describes, and recomputed after every push.
 
-**Lite mode.** Lite pull requests close nothing: the parent issue's checklist carries the status.
+   When the narrative-required label applies, use the new pull request's `number` in
+   `gh api -X POST 'repos/{owner}/{repo}/issues/<pr>/labels' -f 'labels[]=narrative-required'`.
+
+**Lite mode.** Use the same REST command, Narrative rules and fingerprint for lite pull requests.
+Omit the closing reference because the parent issue's checklist carries the status.
 - The product owner, analyst and architect write their sections of `docs/features/<slug>/feature.md` on one branch, `feature/<slug>/design`. The architect opens the design pull request.
 - The developer's plan step opens the plan pull request from `feature/<slug>/plan`.
 - The developer's build step and the user share `feature/<slug>/build`. The user opens the build pull request.
@@ -295,10 +308,17 @@ After the handoff, stop. Tell the user plainly that this is a checkpoint: the ph
 ## Review feedback
 
 Reviewers write their comments as steering, not as changes to files. To apply them:
-1. Read the pull request's review comments with `gh pr view <pr> --comments`.
+1. Read the review summaries, conversation and inline comments with these paginated REST calls. Replace `<pr>` with the pull request number.
+
+   ```sh
+   gh api --paginate 'repos/{owner}/{repo}/pulls/<pr>/reviews'
+   gh api --paginate 'repos/{owner}/{repo}/issues/<pr>/comments'
+   gh api --paginate 'repos/{owner}/{repo}/pulls/<pr>/comments'
+   ```
 2. Regenerate the affected parts of the artefact from them.
 3. Commit and push to the same branch, and recompute the fingerprint.
-4. Reply on the pull request saying what changed.
+4. Reply on the pull request saying what changed. To post a conversation comment, use
+   `gh api -X POST 'repos/{owner}/{repo}/issues/<pr>/comments' -F "body=@$reply_file"` with the reply in a scratch file.
 
 Nobody changes an artefact directly: every change comes from re-running a skill.
 
@@ -362,7 +382,8 @@ All GitHub work goes through `node scripts/feature.mjs`. It exits 0 when all is 
 
 1. Run `node scripts/feature.mjs status` to list the open features. Ask which one if there is more than one.
 2. Run `node scripts/feature.mjs status --feature <n>`.
-3. Read the latest handoff comment on the parent issue with `gh issue view <n> --comments`. Summarise it in three lines: what was decided, what was passed on, and what the next role should challenge.
+3. Read the parent issue's comments with `gh api --paginate 'repos/{owner}/{repo}/issues/<n>/comments'`.
+   Find the latest handoff and summarise in three lines what was decided, what was passed on, and what the next role should challenge.
 4. Name the next skill. If the gate is closed, show the reasons and say what would meet each one.
 
 ## Recording pushback
@@ -966,7 +987,12 @@ In lite mode, the build pull request carries the code. So run the deployed-envir
 
 ## Checkpoint
 
-Open the phase pull request, or in lite mode the build pull request, as persona-common describes. Post a handoff that summarises the acceptance results. Then stop and suggest a break. Once the pull request has merged and `node scripts/feature.mjs status --feature <n>` reports that all phases are done, close the parent issue with `gh issue close <n> --comment "All phases done."`.
+Open the phase pull request, or in lite mode the build pull request, as persona-common describes. Post a handoff that summarises the acceptance results. Then stop and suggest a break. Once the pull request has merged and `node scripts/feature.mjs status --feature <n>` reports that all phases are done, post a completion comment and close the parent issue. Replace `<n>` with its issue number.
+
+```sh
+gh api -X POST 'repos/{owner}/{repo}/issues/<n>/comments' -f 'body=All phases done.'
+gh api -X PATCH 'repos/{owner}/{repo}/issues/<n>' -f state=closed
+```
 
 ## Review feedback
 

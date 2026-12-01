@@ -137,6 +137,8 @@ is not in the ontology fails CI.
 - A persona skill or `scripts/feature*.mjs` changed inside a target repo is overwritten by the next
   `init-files.mjs` run. Make the change in this marketplace's `assets/lifecycle/` instead, then
   refresh with `--skills-only`.
+- The lifecycle scripts and persona skills use GitHub REST endpoints through `gh api` so they
+  can run in Claude Code cloud sessions.
 - `feature-gate` becomes a required check in step 4. Install the kit (step 2) before applying the
   settings, or every pull request waits for a check that never runs.
 - `feature-gate` runs on pull-request events only, so after a pushback or a checklist change the

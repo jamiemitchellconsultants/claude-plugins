@@ -85,7 +85,7 @@ test("gate rejects an unknown phase", () => {
 });
 
 test("gate errors are not open", () => {
-  const gh = fakeGh({ failWith: `gh issue view failed: HTTP 401. ${AUTH_HINT}` });
+  const gh = fakeGh({ failWith: `gh api repos/{owner}/{repo}/issues/1 failed: HTTP 401. ${AUTH_HINT}` });
   const { code, output } = run(["gate", "--feature", "1", "--phase", "analyst"], gh);
   assert.equal(code, 1);
   assert.ok(output.includes(AUTH_HINT));
