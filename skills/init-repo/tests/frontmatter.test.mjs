@@ -222,13 +222,9 @@ test("check-frontmatter passes a clean lite feature", () => {
 });
 
 test("viewPr reports deleted files and the head commit", () => {
-  const runner = () => JSON.stringify({
-    body: "",
-    files: [{ path: "a.md", changeType: "MODIFIED" }, { path: "b.md", changeType: "DELETED" }],
-    labels: [],
-    headRefName: "x",
-    headRefOid: "abc123",
-  });
+  const runner = (args) => JSON.stringify(args[1].includes("/files?")
+    ? [[{ filename: "a.md", status: "modified" }, { filename: "b.md", status: "removed" }]]
+    : { body: "", labels: [], head: { ref: "x", sha: "abc123" } });
   const pr = makeGh(runner).viewPr(5);
   assert.deepEqual(pr.files, ["a.md", "b.md"]);
   assert.deepEqual(pr.deleted, ["b.md"]);

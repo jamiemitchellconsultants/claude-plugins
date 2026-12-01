@@ -80,7 +80,7 @@ test("gate-pr skips a slug with no open feature", () => {
 });
 
 test("gate-pr errors are not open", () => {
-  const { code } = run(["gate-pr", "--pr", "9"], fakeGh({ failWith: "gh pr view failed: HTTP 401" }));
+  const { code } = run(["gate-pr", "--pr", "9"], fakeGh({ failWith: "gh api repos/{owner}/{repo}/pulls/9 failed: HTTP 401" }));
   assert.equal(code, 1);
 });
 

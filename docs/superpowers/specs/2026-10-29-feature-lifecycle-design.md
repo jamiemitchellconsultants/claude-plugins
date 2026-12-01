@@ -253,10 +253,14 @@ These are draft checklists. Each persona skill shows its own list and ticks the 
 - **`init-repo`'s `SKILL.md`:** document the new pieces of the `Baseline`.
 - **`AGENTS.md.tmpl`:** add a short section telling agents that features follow the persona workflow, that the gates are enforced, and pointing them at the `feature` skill.
 
+## GitHub access
+
+Use GitHub REST endpoints through `gh api`, including the sub-issues endpoint. Claude Code cloud
+sessions allow REST API access.
+
 ## Left to the builder
 
 - The exact wording of each role brief and skill description, within the constraints above.
-- How sub-issues are linked with `gh`, either the sub-issues REST API through `gh api` or GraphQL.
 - The branch naming for phase and amendment PRs.
 - How each skill computes and inserts the AI-fingerprint footer, which can reuse the commands in `AGENTS.md`.
 - How the `feature-gate` workflow tells which phase a PR belongs to: the `Closes #` reference, the branch name, or the paths it touches.
