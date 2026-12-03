@@ -22,6 +22,18 @@ pencils-down: Pencils Down, a way of delivering features in which the developer 
 - Do not delete remote branches unless explicitly requested.
 - Inspect the staged diff before committing and before pushing.
 
+## Plugin folder and installer
+
+- `plugins/pencils-down/` is what the marketplace and the Claude plugin directory ship. Keep it to
+  Markdown, JSON and images: the directory refuses anything else from an unverified organization,
+  and `installer/tests/plugin-folder.test.mjs` enforces it.
+- Scripts, templates and the feature lifecycle kit live in `installer/`. The `init-repo` skill runs
+  them with `npx` at one pinned commit, so a change under `installer/` reaches users only when
+  that pin moves. After such a change merges, open a separate pull request that moves every
+  occurrence of the pin in `plugins/pencils-down/skills/init-repo/SKILL.md` to a commit on `main`,
+  tags that commit `installer-v<version>` so a squash or rebase merge cannot orphan it, and bumps
+  `version` in `package.json` and the plugin's `plugin.json`.
+
 ## Detailed implementation plans
 
 A superpowers plan (`docs/superpowers/plans/<slug>/`) is deliberately code-free — it is input for

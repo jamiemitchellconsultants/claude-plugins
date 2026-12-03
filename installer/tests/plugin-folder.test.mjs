@@ -36,3 +36,20 @@ test("the marketplace ships the plugin folder", () => {
   const marketplace = JSON.parse(readFileSync(join(ROOT, ".claude-plugin/marketplace.json"), "utf8"));
   assert.deepEqual(marketplace.plugins.map((p) => p.source), [`./${PLUGIN}`]);
 });
+
+const SKILL = readFileSync(join(ROOT, PLUGIN, "skills/init-repo/SKILL.md"), "utf8");
+
+test("init-repo runs the installer from one pinned commit", () => {
+  const pins = [...SKILL.matchAll(/pencils-down(?:#|\/contents\/[^?]+\?ref=)([0-9a-f]*)/g)].map((m) => m[1]);
+  assert.ok(pins.length >= 4, `${pins.length} pins`);
+  assert.equal(new Set(pins).size, 1, pins.join(" "));
+  assert.match(pins[0], /^[0-9a-f]{40}$/);
+});
+
+test("init-repo calls only the installer's own commands", () => {
+  const bins = Object.keys(JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).bin);
+  const called = [...SKILL.matchAll(/pencils-down#[0-9a-f]{40} (\S+)/g)].map((m) => m[1]);
+  assert.ok(called.length >= 3);
+  for (const name of called) assert.ok(bins.includes(name), name);
+  assert.doesNotMatch(SKILL, /CLAUDE_PLUGIN_ROOT/);
+});

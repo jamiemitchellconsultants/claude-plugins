@@ -42,12 +42,12 @@ what is missing:
 ## 2. Apply the files
 
 ```bash
-npx --yes --package=github:jamiemitchellconsultants/pencils-down#PINNED_COMMIT pencils-down-init \
+npx --yes --package=github:jamiemitchellconsultants/pencils-down#0d1cc9373d6ab1dd95c6b5b611168b8cc10d443a pencils-down-init \
   --target <repo> --name <Name> --description "<one line>" --owner <handle> [--stack none] [--dry-run]
 ```
 
 For a repo that already has the baseline and only needs the feature lifecycle kit added or
-refreshed, run `npx --yes --package=github:jamiemitchellconsultants/pencils-down#PINNED_COMMIT pencils-down-init
+refreshed, run `npx --yes --package=github:jamiemitchellconsultants/pencils-down#0d1cc9373d6ab1dd95c6b5b611168b8cc10d443a pencils-down-init
 --target <repo> --skills-only`. It needs no other options, runs no installers, and prints the AGENTS.md section to
 merge if the repo's AGENTS.md does not have it yet.
 
@@ -55,7 +55,7 @@ Run `--dry-run` first on an existing repo. The script never overwrites the basel
 reports each file as `created` or `kept` (`updated` for the kit). If `AGENTS.md` already existed, merge the missing sections from
 the template by hand rather than replacing the user's instructions. Read the template at the pinned
 commit with `gh api -H "Accept: application/vnd.github.raw"
-"repos/jamiemitchellconsultants/pencils-down/contents/installer/assets/AGENTS.md.tmpl?ref=PINNED_COMMIT"`. It needs the
+"repos/jamiemitchellconsultants/pencils-down/contents/installer/assets/AGENTS.md.tmpl?ref=0d1cc9373d6ab1dd95c6b5b611168b8cc10d443a"`. It needs the
 Narrative checkout (`~/RiderProjects/Narrative`, falls back to `npx` from GitHub at a pinned commit) and the ontology
 kit checkout (`~/RiderProjects/InternalOntology`); override with `--narrative` / `--ontology-kit`.
 
@@ -95,7 +95,7 @@ node ~/RiderProjects/Narrative/bin/narrative.mjs check
 ## 4. GitHub settings (only with the user's yes)
 
 ```bash
-npx --yes --package=github:jamiemitchellconsultants/pencils-down#PINNED_COMMIT pencils-down-github-settings --repo <owner/name> [--stack none] [--dry-run]
+npx --yes --package=github:jamiemitchellconsultants/pencils-down#0d1cc9373d6ab1dd95c6b5b611168b8cc10d443a pencils-down-github-settings --repo <owner/name> [--stack none] [--dry-run]
 ```
 
 Creates the labels (including `feature`, `side-issue`, `pushback`, `gate-override` and the five
@@ -160,6 +160,6 @@ is not in the ontology fails CI.
 The files in `installer/assets/` are copies. When the mechanism changes in a repo that uses it (a
 workflow fix, a new AGENTS.md rule), update the asset there too, or the next repo starts out stale.
 
-Every command above runs the installer at `PINNED_COMMIT`. A change under `installer/` reaches users
+Every command above runs the installer at the same pinned commit. A change under `installer/` reaches users
 only when this file's pin moves to a commit on `main` that contains it, so move every occurrence
 together, in a pull request of its own after the installer change has merged.
