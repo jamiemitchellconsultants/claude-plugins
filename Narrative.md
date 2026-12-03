@@ -22,6 +22,7 @@ This document records what was asked, what was decided, why, and what followed.
 | [12](#entry-docs-pencils-down-names-the-developer-who-does-not-type-not-the-agent-st) | 2026-12-03 | docs: Pencils Down names the developer who does not type, not the agent stopping | product | Use Pencils Down only for the developer not typing changes. Describe the agent's behaviour at a boundary with the plain word "stop". |
 | [13](#entry-feat-init-repo-link-set-up-repos-back-to-pencils-down-and-fill-in-plugin) | 2026-12-03 | feat(init-repo): link set-up repos back to Pencils Down and fill in plugin metadata | product | Repositories set up by `/init-repo` name and link Pencils Down in their generated `AGENTS.md`, and the skill offers a README badge, which goes in only if the user agrees. The plugin manifests carry the metadata that directories read. |
 | [14](#entry-feat-site-add-a-pencils-down-homepage-deployed-to-github-pages) | 2026-12-03 | feat(site): add a Pencils Down homepage deployed to GitHub Pages | product | Publish a single static landing page from `site/` through a Pages workflow. |
+| [15](#entry-split-the-plugin-from-its-installer-for-the-claude-plugin-directory) | 2026-12-03 | Split the plugin from its installer for the Claude plugin directory | product | Split the repository into a Markdown-only plugin folder (`plugins/pencils-down/`) and an `installer/` that the `init-repo` skill runs with `npx` from GitHub at one pinned commit, anchored by an `installer-v<version>` tag. |
 
 ---
 
@@ -410,3 +411,27 @@ The landing page repeats some README text (phases, comparison, install), so a ch
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 AI-Fingerprint: sha256:dca0dc26e7d3
+
+---
+
+<a id="entry-split-the-plugin-from-its-installer-for-the-claude-plugin-directory"></a>
+
+## Entry 15 — 2026-12-03 — Split the plugin from its installer for the Claude plugin directory
+
+*Kind: product. Status: accepted.*
+
+## Context
+
+Pencils Down is being submitted to the Claude plugin directory. The portal refused it: from an unverified organization the directory accepts only Markdown, text, JSON, YAML and images, so the plugin's scripts and templates cannot ship inside the plugin. It also blocks unpinned package launchers and flags behaviour the README does not describe.
+
+## Decision
+
+Split the repository into a Markdown-only plugin folder (`plugins/pencils-down/`) and an `installer/` that the `init-repo` skill runs with `npx` from GitHub at one pinned commit, anchored by an `installer-v<version>` tag. Pin the Narrative fallback the same way, and disclose in the plugin's README everything the plugin runs and changes. Verified-organization status was not pursued as the route, though it can be requested separately.
+
+## Consequences
+
+`/init-repo` now needs `npm` and network access to GitHub on its first run. An installer change reaches users only when a follow-up pull request moves the pin in `SKILL.md` to a commit on `main` and tags it. The plugin folder must stay Markdown, JSON and images, and a test enforces that. The README's disclosure section must stay in step with the installer, or the directory's scan may hold or fail a later version. The ontology kit still needs a local checkout, so `init-repo` still fails for users without one.
+
+AI-Fingerprint: sha256:71247454a55d
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
