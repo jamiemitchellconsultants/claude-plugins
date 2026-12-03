@@ -50,7 +50,7 @@
     kit:hasProperty "name" ;
     kit:hasProperty "description" ;
     kit:invariant "files under `assets/` are copies of mechanisms proven in a repository that uses them; when the mechanism changes there, the asset must be updated here too, or the next `TargetRepository` starts out stale." ;
-    kit:definedIn "[init-repo SKILL.md](../skills/init-repo/SKILL.md)" .
+    kit:definedIn "[init-repo SKILL.md](../plugins/pencils-down/skills/init-repo/SKILL.md)" .
 
 :TargetRepository a owl:Class ;
     rdfs:subClassOf kit:Entity ;
@@ -61,7 +61,7 @@
     kit:hasProperty "description" ;
     kit:hasProperty "owner" ;
     kit:hasProperty "stack" ;
-    kit:definedIn "[init-files.mjs](../skills/init-repo/scripts/init-files.mjs)" .
+    kit:definedIn "[init-files.mjs](../installer/scripts/init-files.mjs)" .
 
 :Baseline a owl:Class ;
     rdfs:subClassOf kit:Entity ;
@@ -69,7 +69,7 @@
     rdfs:comment "The standard set of pieces applied to a `TargetRepository`: `SteeringFile` and `PointerFile`s, `ProjectNarrative`, `OntologyKit`, the AI-fingerprint check, the .NET build workflow (for `Stack` dotnet only), the `ArchitectureBaseline` (for `Stack` dotnet only), CODEOWNERS, the `LifecycleKit`, and the `GitHub` settings." ;
     kit:invariant "is applied by running the installers, never by copying another repository, so that installer-owned scripts stay current and no other project's Narrative history or ontology is carried over." ;
     kit:invariant "GitHub settings are applied only after the user has explicitly agreed, because they change shared state." ;
-    kit:definedIn "[init-repo SKILL.md](../skills/init-repo/SKILL.md)" .
+    kit:definedIn "[init-repo SKILL.md](../plugins/pencils-down/skills/init-repo/SKILL.md)" .
 
 :ArchitectureBaseline a owl:Class ;
     rdfs:subClassOf kit:Entity ;
@@ -84,14 +84,14 @@
     rdfs:label "SteeringFile" ;
     rdfs:comment "The canonical `AGENTS.md` at the root of a `TargetRepository`, rendered from `assets/AGENTS.md.tmpl`. The `OntologyKit` installer splices its Ontology protocol section into it." ;
     kit:invariant "is the only file that states agent rules; edits go here, not into a `PointerFile`." ;
-    kit:definedIn "[AGENTS.md.tmpl](../skills/init-repo/assets/AGENTS.md.tmpl)" .
+    kit:definedIn "[AGENTS.md.tmpl](../installer/assets/AGENTS.md.tmpl)" .
 
 :PointerFile a owl:Class ;
     rdfs:subClassOf kit:Entity ;
     rdfs:label "PointerFile" ;
     rdfs:comment "A thin per-agent instruction file (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/`, `.windsurf/rules/`, `.clinerules/`) that only directs the agent to the `SteeringFile`." ;
     kit:invariant "restates no rules, because a stale copy is worse than none: an agent cannot tell which copy is current." ;
-    kit:definedIn "[assets/files](../skills/init-repo/assets/files)" .
+    kit:definedIn "[assets/files](../installer/assets/files)" .
 
 :Stack a owl:Class ;
     rdfs:subClassOf kit:Enum ;
@@ -134,14 +134,14 @@
     rdfs:label "ApplyFiles" ;
     rdfs:comment "Writes the `Baseline` files into a `TargetRepository` and runs the `ProjectNarrative` and `OntologyKit` installers. Supports `--dry-run`." ;
     kit:actor "Agent running the `init-repo` skill" ;
-    kit:definedIn "[init-files.mjs](../skills/init-repo/scripts/init-files.mjs)" .
+    kit:definedIn "[init-files.mjs](../installer/scripts/init-files.mjs)" .
 
 :ApplyGitHubSettings a owl:Class ;
     rdfs:subClassOf kit:UseCase ;
     rdfs:label "ApplyGitHubSettings" ;
     rdfs:comment "Creates each `RepositoryLabel` (including the lifecycle labels), sets Actions workflow permissions, and protects the default branch (PR required, one code-owner approval, `ai-fingerprint` and `feature-gate` required, admins not enforced, no force-push or deletion). Supports `--dry-run`." ;
     kit:actor "Agent running the `init-repo` skill, after the user agrees" ;
-    kit:definedIn "[apply-github-settings.sh](../skills/init-repo/scripts/apply-github-settings.sh)" .
+    kit:definedIn "[apply-github-settings.sh](../installer/scripts/apply-github-settings.sh)" .
 
 :lists a owl:ObjectProperty ;
     rdfs:domain :Marketplace ;
@@ -392,7 +392,7 @@
     rdfs:label "ApplyLifecycleKit" ;
     rdfs:comment "Copies the `LifecycleKit` into a `TargetRepository`, overwriting earlier copies. Runs as part of `ApplyFiles`, or alone with `--skills-only`." ;
     kit:actor "Agent running the `init-repo` skill" ;
-    kit:definedIn "[init-files.mjs](../skills/init-repo/scripts/init-files.mjs)" .
+    kit:definedIn "[init-files.mjs](../installer/scripts/init-files.mjs)" .
 
 :hasPhase a owl:ObjectProperty ;
     rdfs:domain :Feature ;

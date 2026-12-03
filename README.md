@@ -58,7 +58,7 @@ Run `/init-repo` in a new or existing repository, or ask for "the usual setup". 
 
 Existing files are kept, not overwritten (except the lifecycle kit, which is refreshed each run),
 and `--dry-run` shows what would change. `--skills-only` adds or refreshes just the lifecycle kit.
-See [`skills/init-repo/SKILL.md`](skills/init-repo/SKILL.md) for the full procedure.
+See [`plugins/pencils-down/skills/init-repo/SKILL.md`](plugins/pencils-down/skills/init-repo/SKILL.md) for the full procedure.
 
 ### Feature lifecycle skills (installed into your repo by `init-repo`)
 
@@ -95,7 +95,22 @@ them.
 
 `init-repo` runs the Narrative and ontology-kit installers so their scripts stay current. It looks
 for checkouts at `~/RiderProjects/Narrative` and `~/RiderProjects/InternalOntology`; pass
-`--narrative` / `--ontology-kit` to point elsewhere. Narrative falls back to `npx` from GitHub.
+`--narrative` / `--ontology-kit` to point elsewhere. Narrative falls back to `npx` from GitHub,
+pinned to a commit.
+
+## What it runs and changes
+
+The plugin is Markdown only; `/init-repo` fetches the installer from this repository at a pinned
+commit. The plugin's [README](plugins/pencils-down/README.md#what-it-runs-and-changes) lists every
+file it writes, program it runs and GitHub setting it changes.
+
+## Repository layout
+
+| Folder | What it holds |
+| --- | --- |
+| `plugins/pencils-down/` | The plugin as the marketplace and the Claude plugin directory ship it: its manifest, README and the `init-repo` skill. Markdown and JSON only. |
+| `installer/` | The installer `/init-repo` runs, its assets (templates and the feature lifecycle kit) and its tests. `package.json` exposes it to `npx`. |
+| `site/` | The homepage, deployed to GitHub Pages. |
 
 ## Contributing
 

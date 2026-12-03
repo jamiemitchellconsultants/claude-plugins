@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "pencils-down",
-      "source": "./",
+      "source": "./plugins/pencils-down",
       "description": "Pencils Down: gated, stop-at-every-boundary feature delivery with AI agents, set up by /init-repo."
     }
   ]

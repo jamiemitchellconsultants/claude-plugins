@@ -175,3 +175,15 @@ test("the seeded baseline records the house choices", () => {
 test("the seeded baseline has no backticked PascalCase", () => {
   assert.deepEqual([...readFileSync(BASELINE, "utf8").matchAll(PASCAL)].map((m) => m[1]), []);
 });
+
+test("without a Narrative checkout, npx runs Narrative pinned to a commit", () => {
+  const dir = repo();
+  const result = initFiles(
+    "--target", dir, "--name", "Demo", "--description", "A demo", "--owner", "someone", "--stack", "none",
+    "--narrative", join(dir, "no-narrative-here"),
+    "--ontology-kit", installer("ontology-kit", "install-ontology.mjs"),
+    "--dry-run",
+  );
+  assert.equal(result.code, 0, result.output);
+  assert.match(result.output, /\$ npx --yes --package=github:jamiemitchellconsultants\/Narrative#[0-9a-f]{40} narrative install/);
+});

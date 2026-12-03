@@ -5,8 +5,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readSkill, section } from "./helpers/skill-text.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const SKILLS = join(ROOT, "skills/init-repo/assets/lifecycle/skills");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const SKILLS = join(ROOT, "installer/assets/lifecycle/skills");
 const COMMAND_REF = /node scripts\/feature\.mjs ([a-z-]+)/g;
 const KINDS = ["Coverage", "Id hygiene", "Terminology drift", "Ambiguity", "Contradiction"];
 
@@ -60,7 +60,7 @@ test("analyze offers the existing routes", () => {
 });
 
 test("the kit docs list the analyze skill", () => {
-  for (const file of ["README.md", "skills/init-repo/SKILL.md"]) {
+  for (const file of ["README.md", "plugins/pencils-down/skills/init-repo/SKILL.md"]) {
     assert.ok(readFileSync(join(ROOT, file), "utf8").includes("`feature-analyze`"), file);
   }
 });

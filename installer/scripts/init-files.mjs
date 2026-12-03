@@ -156,9 +156,11 @@ for (const file of walk(join(ASSETS, "files"))) {
 console.log("\nProject Narrative");
 const narrativeCheckout = resolve(args.narrative ?? process.env.NARRATIVE_REPO ?? join(homedir(), "RiderProjects", "Narrative"));
 const narrativeCli = join(narrativeCheckout, "bin", "narrative.mjs");
+// Pinned to a commit: the plugin directory refuses launchers that run whatever a branch holds today.
+const NARRATIVE_COMMIT = "07e084fb6dd7052c5cef2f64faf08a357e8ef5e9";
 const narrative = existsSync(narrativeCli)
   ? (sub) => run("node", [narrativeCli, sub])
-  : (sub) => run("npx", ["--yes", "--package=github:jamiemitchellconsultants/Narrative", "narrative", sub]);
+  : (sub) => run("npx", ["--yes", `--package=github:jamiemitchellconsultants/Narrative#${NARRATIVE_COMMIT}`, "narrative", sub]);
 narrative("install");
 
 const narrativeConfig = join(target, ".project-narrative.json");

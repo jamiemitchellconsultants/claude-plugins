@@ -8,7 +8,7 @@ import { SUBCOMMANDS } from "../assets/lifecycle/scripts/feature.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KIT = resolve(HERE, "../assets/lifecycle");
 const SKILLS = join(KIT, "skills");
-const SPEC = resolve(HERE, "../../../docs/superpowers/specs/2026-10-29-feature-lifecycle-design.md");
+const SPEC = resolve(HERE, "../../docs/superpowers/specs/2026-10-29-feature-lifecycle-design.md");
 
 const PERSONAS = ["feature-po", "feature-analyst", "feature-architect", "feature-dev", "feature-user"];
 const PERSONA_HEADINGS = [
