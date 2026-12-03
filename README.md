@@ -1,9 +1,13 @@
 # Pencils Down
 
-Pencils Down is a way of delivering features with AI coding agents. Work moves through gated
-phases (vision, behaviours, architecture, plan, build, acceptance), and the agent puts its pencil
-down at every boundary: when a phase is ready for review, and at the end of every build
-increment. Nothing starts until a person has accepted what came before it.
+Pencils Down is a way of delivering features with AI coding agents. It is spec-driven
+development with a human in the loop: work moves through gated phases (vision, behaviours,
+architecture, plan, build, acceptance), and the agent puts its pencil down at every boundary:
+when a phase is ready for review, and at the end of every build increment. Nothing starts until
+a person has accepted what came before it.
+
+It works with Claude Code, Codex, opencode and Kiro. The gates are enforced by a CI check on
+GitHub, so the workflow does not depend on the agent remembering the rules.
 
 This repository is a Claude Code plugin marketplace that ships one plugin, `pencils-down`. Its
 `/init-repo` skill sets up a repository for Pencils Down. It installs the persona skills that
@@ -65,6 +69,17 @@ and the `feature-gate` check stops a phase starting before the one before it is 
 
 Every persona skill also handles review feedback and pushback for its own phase. See the
 [design](docs/superpowers/specs/2026-10-29-feature-lifecycle-design.md).
+
+## How it compares
+
+Pencils Down sits alongside other ways of structuring AI agent work, and borrows from some of
+them.
+
+| Approach | What Pencils Down does differently |
+| --- | --- |
+| [Spec Kit](https://github.com/github/spec-kit) | Also spec-driven. Pencils Down adopts several Spec Kit ideas as guidance (see `feature-analyze`), and adds enforcement of phase order: a required CI check, with GitHub issues as the record of each phase's acceptance. |
+| [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | Also persona-based. Pencils Down keeps the personas to five, tracks status in GitHub issues, and blocks a phase in CI until the one before it is accepted. |
+| [Superpowers](https://github.com/obra/superpowers) | Complementary. Superpowers gives an agent working habits within a session. Pencils Down governs the handoffs between phases and people, and its developer phase can use Superpowers plans as input. |
 
 ## Dependencies
 
