@@ -19,6 +19,7 @@ This document records what was asked, what was decided, why, and what followed.
 | [9](#entry-fix-lifecycle-analyst-review-probes-for-gaps-instead-of-offering-accepta) | 2026-11-29 | fix(lifecycle): analyst review probes for gaps instead of offering acceptance | product | Make the review a search for what is missing. |
 | [10](#entry-rename-to-pencils-down-and-frame-the-repo-around-pencils-down) | 2026-11-29 | Rename to pencils-down and frame the repo around Pencils Down | product | Rename the repository, marketplace and plugin to `pencils-down`, and lead the README and `AGENTS.md` with Pencils Down rather than the baseline. |
 | [11](#entry-fix-lifecycle-use-github-rest-endpoints-in-cloud-sessions) | 2026-12-01 | fix(lifecycle): use GitHub REST endpoints in cloud sessions | product | Use GitHub REST endpoints through `gh api` for every adapter operation and for the issue and pull request commands in the shipped persona instructions. |
+| [12](#entry-docs-pencils-down-names-the-developer-who-does-not-type-not-the-agent-st) | 2026-12-03 | docs: Pencils Down names the developer who does not type, not the agent stopping | product | Use Pencils Down only for the developer not typing changes. Describe the agent's behaviour at a boundary with the plain word "stop". |
 
 ---
 
@@ -329,3 +330,29 @@ Use GitHub REST endpoints through `gh api` for every adapter operation and for t
 ## Consequences
 
 The lifecycle kit can use the same GitHub transport in local and REST-only cloud sessions. The adapter keeps the shapes consumed by `feature.mjs`. Repositories with an earlier copy can refresh the kit using the init-repo installer's `--skills-only` option.
+
+---
+
+<a id="entry-docs-pencils-down-names-the-developer-who-does-not-type-not-the-agent-st"></a>
+
+## Entry 12 — 2026-12-03 — docs: Pencils Down names the developer who does not type, not the agent stopping
+
+*Kind: product. Status: accepted.*
+
+## Context
+
+The entry `rename-to-pencils-down-and-frame-the-repo-around-pencils-down` framed Pencils Down as "gated feature delivery where the agent stops at every phase and increment boundary", and the entry on slicing plans into increments used "pencils down" for the stop at each boundary. The owner has since stated that the name refers to the developer: they do not type changes directly, they only prompt their AI agent to make them. The README, `AGENTS.md` and the developer skill all carried the earlier reading.
+
+## Decision
+
+Use Pencils Down only for the developer not typing changes. Describe the agent's behaviour at a boundary with the plain word "stop". This corrects the framing in `rename-to-pencils-down-and-frame-the-repo-around-pencils-down`; that entry stays as written. Rejected: keeping both meanings, because a name with two readings cannot be explained to a stranger in one sentence.
+
+## Consequences
+
+The gated stops are now presented as what lets a developer who types nothing stay in control, not as the meaning of the name. The plugin and marketplace descriptions already describe the stops without the phrase and are unchanged. The published release notes and the welcome discussion are corrected separately, outside this pull request. Existing target repositories keep the old phrase in their `AGENTS.md` until someone edits it.
+
+---
+
+AI-Fingerprint: sha256:9a39438a072d
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
