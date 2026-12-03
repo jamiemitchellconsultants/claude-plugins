@@ -52,7 +52,7 @@ merge if the repo's AGENTS.md does not have it yet.
 Run `--dry-run` first on an existing repo. The script never overwrites the baseline files, except the lifecycle kit, which it refreshes: it
 reports each file as `created` or `kept` (`updated` for the kit). If `AGENTS.md` already existed, merge the missing sections from
 `assets/AGENTS.md.tmpl` by hand rather than replacing the user's instructions. It needs the
-Narrative checkout (`~/RiderProjects/Narrative`, falls back to `npx` from GitHub) and the ontology
+Narrative checkout (`~/RiderProjects/Narrative`, falls back to `npx` from GitHub at a pinned commit) and the ontology
 kit checkout (`~/RiderProjects/InternalOntology`); override with `--narrative` / `--ontology-kit`.
 
 On an existing repo that already deploys somewhere, review the seeded `docs/architecture-baseline.md` with the user before the first feature reaches the architect, and change it to match what is built: it describes the house standard, not this repo.

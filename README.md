@@ -95,7 +95,35 @@ them.
 
 `init-repo` runs the Narrative and ontology-kit installers so their scripts stay current. It looks
 for checkouts at `~/RiderProjects/Narrative` and `~/RiderProjects/InternalOntology`; pass
-`--narrative` / `--ontology-kit` to point elsewhere. Narrative falls back to `npx` from GitHub.
+`--narrative` / `--ontology-kit` to point elsewhere. Narrative falls back to `npx` from GitHub,
+pinned to a commit.
+
+## What it runs and changes
+
+The plugin has no hooks or MCP servers. Everything it does runs on your machine, in the repository
+you point `/init-repo` at, and the only service it talks to is GitHub, through your own `gh` login.
+
+- **Files.** `init-repo` writes the pieces listed above into the target repository. It keeps any
+  file that already exists, except the lifecycle kit, which it refreshes. `--dry-run` lists every
+  file without writing.
+- **Programs.** `node` runs the plugin's own scripts and the installers for Project Narrative and
+  the ontology kit, from your local checkouts. Without a Narrative checkout, `npx` fetches Narrative
+  from GitHub at a pinned commit and runs it.
+- **GitHub settings, only after you agree.** `apply-github-settings.sh` uses `gh api` to:
+  - create the labels the workflow uses;
+  - set the repository's default Actions workflow permissions to read and write, and allow Actions
+    to create and approve pull requests, so the Narrative workflow can open its proposal pull
+    requests. Every workflow in the repository gets those permissions. An approval from Actions
+    does not count as a code owner's approval;
+  - protect the default branch: pull request required, one code-owner approval, `ai-fingerprint`
+    and `feature-gate` required, no force-push or deletion, admin override kept.
+
+  `--dry-run` prints each call without making it.
+- **During a feature.** The lifecycle skills call `gh` to create and update issues, sub-issues,
+  labels and comments in the repository, and to read its files.
+- **In CI.** The installed workflows run in your repository's GitHub Actions with its own token.
+  They use `actions/checkout`, `actions/setup-node` and, for .NET, `actions/setup-dotnet`, plus the
+  workflow Project Narrative installs.
 
 ## Contributing
 
