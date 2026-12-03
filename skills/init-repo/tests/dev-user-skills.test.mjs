@@ -31,7 +31,7 @@ test("dev slices the feature into increments before writing tasks", () => {
 
 test("dev stops at every increment boundary", () => {
   const work = section(readSkill("feature-dev"), "## Work");
-  assert.match(work, /Pencils down at every increment boundary/);
+  assert.match(work, /Stop at every increment boundary/);
   assert.match(work, /one increment per session/i);
   assert.match(section(readSkill("feature-dev"), "## Checkpoint"), /after each increment/);
 });
