@@ -21,6 +21,7 @@ This document records what was asked, what was decided, why, and what followed.
 | [11](#entry-fix-lifecycle-use-github-rest-endpoints-in-cloud-sessions) | 2026-12-01 | fix(lifecycle): use GitHub REST endpoints in cloud sessions | product | Use GitHub REST endpoints through `gh api` for every adapter operation and for the issue and pull request commands in the shipped persona instructions. |
 | [12](#entry-docs-pencils-down-names-the-developer-who-does-not-type-not-the-agent-st) | 2026-12-03 | docs: Pencils Down names the developer who does not type, not the agent stopping | product | Use Pencils Down only for the developer not typing changes. Describe the agent's behaviour at a boundary with the plain word "stop". |
 | [13](#entry-feat-init-repo-link-set-up-repos-back-to-pencils-down-and-fill-in-plugin) | 2026-12-03 | feat(init-repo): link set-up repos back to Pencils Down and fill in plugin metadata | product | Repositories set up by `/init-repo` name and link Pencils Down in their generated `AGENTS.md`, and the skill offers a README badge, which goes in only if the user agrees. The plugin manifests carry the metadata that directories read. |
+| [14](#entry-feat-site-add-a-pencils-down-homepage-deployed-to-github-pages) | 2026-12-03 | feat(site): add a Pencils Down homepage deployed to GitHub Pages | product | Publish a single static landing page from `site/` through a Pages workflow. |
 
 ---
 
@@ -383,3 +384,29 @@ New adopters' `AGENTS.md` links back by default. The template is written once an
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 AI-Fingerprint: sha256:aaa3da3cdc15
+
+---
+
+<a id="entry-feat-site-add-a-pencils-down-homepage-deployed-to-github-pages"></a>
+
+## Entry 14 — 2026-12-03 — feat(site): add a Pencils Down homepage deployed to GitHub Pages
+
+*Kind: product. Status: accepted.*
+
+## Context
+
+Pencils Down has a launch article and a Show HN post, and its repository had no homepage. A README is one page, and it is written for someone already installing the plugin, not someone deciding whether the approach fits them.
+
+## Decision
+
+Publish a single static landing page from `site/` through a Pages workflow. Rejected: rendering the README with Jekyll (it adds nothing the README doesn't already say, and would publish every Markdown file in the repository as a page), and a site generator (one page doesn't need a build step).
+
+## Consequences
+
+The landing page repeats some README text (phases, comparison, install), so a change to either has to be made in both. The page has no social preview image yet. The page and the README link the launch article on dev.to.
+
+---
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+AI-Fingerprint: sha256:dca0dc26e7d3
