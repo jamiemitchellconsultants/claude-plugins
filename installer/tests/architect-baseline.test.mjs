@@ -69,7 +69,7 @@ test("architect's role brief names the baseline", () => {
 });
 
 const BASELINE_ASSET = new URL("../assets/files/docs/architecture-baseline.md.dotnet", import.meta.url);
-const INIT_REPO_SKILL = new URL("../SKILL.md", import.meta.url);
+const INIT_REPO_SKILL = new URL("../../plugins/pencils-down/skills/init-repo/SKILL.md", import.meta.url);
 const shapeStep = () => work.slice(work.indexOf("3. Work out the rest of the shape")).split("\n")[0];
 
 test("architect counts infrastructure files in the repo as built", () => {

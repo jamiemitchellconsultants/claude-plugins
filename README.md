@@ -58,7 +58,7 @@ Run `/init-repo` in a new or existing repository, or ask for "the usual setup". 
 
 Existing files are kept, not overwritten (except the lifecycle kit, which is refreshed each run),
 and `--dry-run` shows what would change. `--skills-only` adds or refreshes just the lifecycle kit.
-See [`skills/init-repo/SKILL.md`](skills/init-repo/SKILL.md) for the full procedure.
+See [`plugins/pencils-down/skills/init-repo/SKILL.md`](plugins/pencils-down/skills/init-repo/SKILL.md) for the full procedure.
 
 ### Feature lifecycle skills (installed into your repo by `init-repo`)
 
@@ -100,30 +100,17 @@ pinned to a commit.
 
 ## What it runs and changes
 
-The plugin has no hooks or MCP servers. Everything it does runs on your machine, in the repository
-you point `/init-repo` at, and the only service it talks to is GitHub, through your own `gh` login.
+The plugin is Markdown only; `/init-repo` fetches the installer from this repository at a pinned
+commit. The plugin's [README](plugins/pencils-down/README.md#what-it-runs-and-changes) lists every
+file it writes, program it runs and GitHub setting it changes.
 
-- **Files.** `init-repo` writes the pieces listed above into the target repository. It keeps any
-  file that already exists, except the lifecycle kit, which it refreshes. `--dry-run` lists every
-  file without writing.
-- **Programs.** `node` runs the plugin's own scripts and the installers for Project Narrative and
-  the ontology kit, from your local checkouts. Without a Narrative checkout, `npx` fetches Narrative
-  from GitHub at a pinned commit and runs it.
-- **GitHub settings, only after you agree.** `apply-github-settings.sh` uses `gh api` to:
-  - create the labels the workflow uses;
-  - set the repository's default Actions workflow permissions to read and write, and allow Actions
-    to create and approve pull requests, so the Narrative workflow can open its proposal pull
-    requests. Every workflow in the repository gets those permissions. An approval from Actions
-    does not count as a code owner's approval;
-  - protect the default branch: pull request required, one code-owner approval, `ai-fingerprint`
-    and `feature-gate` required, no force-push or deletion, admin override kept.
+## Repository layout
 
-  `--dry-run` prints each call without making it.
-- **During a feature.** The lifecycle skills call `gh` to create and update issues, sub-issues,
-  labels and comments in the repository, and to read its files.
-- **In CI.** The installed workflows run in your repository's GitHub Actions with its own token.
-  They use `actions/checkout`, `actions/setup-node` and, for .NET, `actions/setup-dotnet`, plus the
-  workflow Project Narrative installs.
+| Folder | What it holds |
+| --- | --- |
+| `plugins/pencils-down/` | The plugin as the marketplace and the Claude plugin directory ship it: its manifest, README and the `init-repo` skill. Markdown and JSON only. |
+| `installer/` | The installer `/init-repo` runs, its assets (templates and the feature lifecycle kit) and its tests. `package.json` exposes it to `npx`. |
+| `site/` | The homepage, deployed to GitHub Pages. |
 
 ## Contributing
 

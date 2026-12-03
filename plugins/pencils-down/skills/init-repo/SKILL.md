@@ -13,9 +13,11 @@ description: >
 # init-repo
 
 Applies the baseline that was worked out on EventBooking (mechanisms taken from JointBooking) so a
-new repository does not need the setup redone by hand. The files come from this skill's `assets/`;
-Narrative and the ontology kit come from their own installers so they stay current; the GitHub
-settings are applied through `gh`.
+new repository does not need the setup redone by hand. The installer and the files it lays down
+live in the `installer/` folder of the pencils-down repository. This skill runs them with `npx`
+from GitHub at a pinned commit, so every run uses the same reviewed code; the first run needs
+`npm` and network access to GitHub. Narrative and the ontology kit come from their own installers
+so they stay current; the GitHub settings are applied through `gh`.
 
 ## Why it is a skill and not a template repo
 
@@ -40,18 +42,20 @@ what is missing:
 ## 2. Apply the files
 
 ```bash
-node ${CLAUDE_PLUGIN_ROOT}/skills/init-repo/scripts/init-files.mjs \
+npx --yes --package=github:jamiemitchellconsultants/pencils-down#PINNED_COMMIT pencils-down-init \
   --target <repo> --name <Name> --description "<one line>" --owner <handle> [--stack none] [--dry-run]
 ```
 
 For a repo that already has the baseline and only needs the feature lifecycle kit added or
-refreshed, run `node ${CLAUDE_PLUGIN_ROOT}/skills/init-repo/scripts/init-files.mjs --target <repo>
---skills-only`. It needs no other options, runs no installers, and prints the AGENTS.md section to
+refreshed, run `npx --yes --package=github:jamiemitchellconsultants/pencils-down#PINNED_COMMIT pencils-down-init
+--target <repo> --skills-only`. It needs no other options, runs no installers, and prints the AGENTS.md section to
 merge if the repo's AGENTS.md does not have it yet.
 
 Run `--dry-run` first on an existing repo. The script never overwrites the baseline files, except the lifecycle kit, which it refreshes: it
 reports each file as `created` or `kept` (`updated` for the kit). If `AGENTS.md` already existed, merge the missing sections from
-`assets/AGENTS.md.tmpl` by hand rather than replacing the user's instructions. It needs the
+the template by hand rather than replacing the user's instructions. Read the template at the pinned
+commit with `gh api -H "Accept: application/vnd.github.raw"
+"repos/jamiemitchellconsultants/pencils-down/contents/installer/assets/AGENTS.md.tmpl?ref=PINNED_COMMIT"`. It needs the
 Narrative checkout (`~/RiderProjects/Narrative`, falls back to `npx` from GitHub at a pinned commit) and the ontology
 kit checkout (`~/RiderProjects/InternalOntology`); override with `--narrative` / `--ontology-kit`.
 
@@ -91,7 +95,7 @@ node ~/RiderProjects/Narrative/bin/narrative.mjs check
 ## 4. GitHub settings (only with the user's yes)
 
 ```bash
-bash ${CLAUDE_PLUGIN_ROOT}/skills/init-repo/scripts/apply-github-settings.sh --repo <owner/name> [--stack none] [--dry-run]
+npx --yes --package=github:jamiemitchellconsultants/pencils-down#PINNED_COMMIT pencils-down-github-settings --repo <owner/name> [--stack none] [--dry-run]
 ```
 
 Creates the labels (including `feature`, `side-issue`, `pushback`, `gate-override` and the five
@@ -142,8 +146,8 @@ is not in the ontology fails CI.
 - The older `/init-ontology` skill uses a different layout (`DevNotes/Ontology/`). This skill uses
   the kit's `docs/ontology.*`; do not run both.
 - A persona skill or `scripts/feature*.mjs` changed inside a target repo is overwritten by the next
-  `init-files.mjs` run. Make the change in this marketplace's `assets/lifecycle/` instead, then
-  refresh with `--skills-only`.
+  `pencils-down-init` run. Make the change in the pencils-down repository's
+  `installer/assets/lifecycle/` instead, move the pinned commit, then refresh with `--skills-only`.
 - The lifecycle scripts and persona skills use GitHub REST endpoints through `gh api` so they
   can run in Claude Code cloud sessions.
 - `feature-gate` becomes a required check in step 4. Install the kit (step 2) before applying the
@@ -153,5 +157,9 @@ is not in the ontology fails CI.
 
 ## Keeping this skill current
 
-The files in `assets/` are copies. When the mechanism changes in a repo that uses it (a workflow
-fix, a new AGENTS.md rule), update the asset here too, or the next repo starts out stale.
+The files in `installer/assets/` are copies. When the mechanism changes in a repo that uses it (a
+workflow fix, a new AGENTS.md rule), update the asset there too, or the next repo starts out stale.
+
+Every command above runs the installer at `PINNED_COMMIT`. A change under `installer/` reaches users
+only when this file's pin moves to a commit on `main` that contains it, so move every occurrence
+together, in a pull request of its own after the installer change has merged.
