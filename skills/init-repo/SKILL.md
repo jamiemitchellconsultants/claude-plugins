@@ -102,6 +102,13 @@ remote. Report what changed; you cannot see GitHub's UI, so rely on the script's
 
 ## 5. Land it
 
+Offer once to add a Pencils Down badge under the README's title, and add it only if the user says
+yes. It is their README, so a no stands and is not asked again:
+
+```markdown
+[![Pencils Down](https://img.shields.io/badge/built%20with-Pencils%20Down-1f6feb)](https://github.com/jamiemitchellconsultants/pencils-down)
+```
+
 Commit in logical pieces (steering files, Narrative, ontology, workflows, CODEOWNERS), with the
 repository's own commit conventions. Only commit, push and open PRs when the user asked for it.
 

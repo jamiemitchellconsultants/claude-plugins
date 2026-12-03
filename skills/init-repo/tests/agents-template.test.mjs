@@ -46,3 +46,14 @@ test("dotnet: C# uses XML doc comments", () => {
 test("none: the C# rule is left out", () => {
   assert.doesNotMatch(section(render(false), "## Code comments"), /XML doc comments/);
 });
+
+test("the repository description says it is set up for Pencils Down and links to it", () => {
+  const what = section(TEMPLATE, "## What this repository is");
+  assert.match(what, /\[Pencils Down\]\(https:\/\/github\.com\/jamiemitchellconsultants\/pencils-down\)/);
+});
+
+test("init-repo offers the README badge and adds it only on a yes", () => {
+  const skill = readFileSync(join(HERE, "../SKILL.md"), "utf8");
+  assert.ok(skill.includes("[![Pencils Down](https://img.shields.io/badge/built%20with-Pencils%20Down-1f6feb)](https://github.com/jamiemitchellconsultants/pencils-down)"));
+  assert.match(skill, /only if the user says\s+yes/);
+});
