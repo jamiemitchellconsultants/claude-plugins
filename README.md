@@ -29,6 +29,12 @@ Installed under the old names (`james-init-repo@james-plugins` from
 
 Needs `node` and an authenticated `gh` on the machine.
 
+Using Pencils Down in your repository? Add the badge (`/init-repo` offers to do it for you):
+
+```markdown
+[![Pencils Down](https://img.shields.io/badge/built%20with-Pencils%20Down-1f6feb)](https://github.com/jamiemitchellconsultants/pencils-down)
+```
+
 ## Skills
 
 ### `init-repo` (provided by the plugin)
