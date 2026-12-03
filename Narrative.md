@@ -20,6 +20,7 @@ This document records what was asked, what was decided, why, and what followed.
 | [10](#entry-rename-to-pencils-down-and-frame-the-repo-around-pencils-down) | 2026-11-29 | Rename to pencils-down and frame the repo around Pencils Down | product | Rename the repository, marketplace and plugin to `pencils-down`, and lead the README and `AGENTS.md` with Pencils Down rather than the baseline. |
 | [11](#entry-fix-lifecycle-use-github-rest-endpoints-in-cloud-sessions) | 2026-12-01 | fix(lifecycle): use GitHub REST endpoints in cloud sessions | product | Use GitHub REST endpoints through `gh api` for every adapter operation and for the issue and pull request commands in the shipped persona instructions. |
 | [12](#entry-docs-pencils-down-names-the-developer-who-does-not-type-not-the-agent-st) | 2026-12-03 | docs: Pencils Down names the developer who does not type, not the agent stopping | product | Use Pencils Down only for the developer not typing changes. Describe the agent's behaviour at a boundary with the plain word "stop". |
+| [13](#entry-feat-init-repo-link-set-up-repos-back-to-pencils-down-and-fill-in-plugin) | 2026-12-03 | feat(init-repo): link set-up repos back to Pencils Down and fill in plugin metadata | product | Repositories set up by `/init-repo` name and link Pencils Down in their generated `AGENTS.md`, and the skill offers a README badge, which goes in only if the user agrees. The plugin manifests carry the metadata that directories read. |
 
 ---
 
@@ -356,3 +357,29 @@ The gated stops are now presented as what lets a developer who types nothing sta
 AI-Fingerprint: sha256:9a39438a072d
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+
+<a id="entry-feat-init-repo-link-set-up-repos-back-to-pencils-down-and-fill-in-plugin"></a>
+
+## Entry 13 — 2026-12-03 — feat(init-repo): link set-up repos back to Pencils Down and fill in plugin metadata
+
+*Kind: product. Status: accepted.*
+
+## Context
+
+Pencils Down has no stars or outside links yet. The plan to make it findable includes plugin directories, awesome lists and a launch post, but every repository that `/init-repo` sets up is also a place where people meet it, and nothing there pointed back.
+
+## Decision
+
+Repositories set up by `/init-repo` name and link Pencils Down in their generated `AGENTS.md`, and the skill offers a README badge, which goes in only if the user agrees. The plugin manifests carry the metadata that directories read. Rejected: adding the badge without asking (it is the adopter's README), and putting the link in the lifecycle section of `AGENTS.md` (that section is refreshed on every run, so a deleted link would come back).
+
+## Consequences
+
+New adopters' `AGENTS.md` links back by default. The template is written once and then owned by the repo, so deleting the line sticks. Existing repos are untouched unless their owners merge the section by hand. The badge depends on shields.io.
+
+---
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+AI-Fingerprint: sha256:aaa3da3cdc15
