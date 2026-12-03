@@ -10,7 +10,8 @@ accepted what came before it.
 It works with Claude Code, Codex, opencode and Kiro. The gates are enforced by a CI check on
 GitHub, so the workflow does not depend on the agent remembering the rules.
 
-Website: [jamiemitchellconsultants.github.io/pencils-down](https://jamiemitchellconsultants.github.io/pencils-down/)
+Website: [jamiemitchellconsultants.github.io/pencils-down](https://jamiemitchellconsultants.github.io/pencils-down/).
+Why it exists: [Pencils Down: How I Stopped Typing Code Without Sacrificing Discipline](https://dev.to/jamiemitchellconsultants/pencils-down-how-i-stopped-typing-code-without-sacrificing-discipline-3g07).
 
 This repository is a Claude Code plugin marketplace that ships one plugin, `pencils-down`. Its
 `/init-repo` skill sets up a repository for Pencils Down. It installs the persona skills that
