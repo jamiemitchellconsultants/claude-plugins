@@ -1,10 +1,11 @@
 # Pencils Down
 
-Pencils Down is a way of delivering features with AI coding agents. It is spec-driven
+Pencils Down is a way of delivering features with AI coding agents. The developer's pencil is
+down: they do not type changes themselves, they prompt an agent to make them. It is spec-driven
 development with a human in the loop: work moves through gated phases (vision, behaviours,
-architecture, plan, build, acceptance), and the agent puts its pencil down at every boundary:
-when a phase is ready for review, and at the end of every build increment. Nothing starts until
-a person has accepted what came before it.
+architecture, plan, build, acceptance), and the agent stops at every boundary: when a phase is
+ready for review, and at the end of every build increment. Nothing starts until a person has
+accepted what came before it.
 
 It works with Claude Code, Codex, opencode and Kiro. The gates are enforced by a CI check on
 GitHub, so the workflow does not depend on the agent remembering the rules.

@@ -10,7 +10,7 @@ file, not those.**
 
 ## What this repository is
 
-pencils-down: Pencils Down, a way of delivering features with AI agents in gated phases that stop at every boundary for review. Ships as a Claude Code plugin marketplace whose /init-repo skill sets a repository up for it; every other piece of the baseline exists to support that.
+pencils-down: Pencils Down, a way of delivering features in which the developer types no changes and only prompts AI agents, which work in gated phases and stop at every boundary for review. Ships as a Claude Code plugin marketplace whose /init-repo skill sets a repository up for it; every other piece of the baseline exists to support that.
 
 ## Git and review discipline
 
@@ -73,7 +73,7 @@ from superpowers create implementation plans in docs/detailed-implementations de
   giving the behaviour ids the increment delivers, the increments it depends on, and what is
   deployable when it is done — mirror the existing files' framing rather than inventing new
   section furniture.
-- Execute one increment per session ("pencils down"): when an increment's last task is committed
+- Execute one increment per session: when an increment's last task is committed
   and CI is green, post a handoff naming the next increment and stop.
 - Domain terminology must still follow the [Ontology protocol](#ontology-protocol) below — detailed
   plans are exactly the kind of plan doc that protocol covers.
