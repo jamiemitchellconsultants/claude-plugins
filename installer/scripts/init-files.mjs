@@ -14,7 +14,6 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -154,7 +153,7 @@ for (const file of walk(join(ASSETS, "files"))) {
 
 // 2. Project Narrative.
 console.log("\nProject Narrative");
-const narrativeCheckout = resolve(args.narrative ?? process.env.NARRATIVE_REPO ?? join(homedir(), "RiderProjects", "Narrative"));
+const narrativeCheckout = resolve(args.narrative ?? process.env.NARRATIVE_REPO ?? join(target, "..", "Narrative"));
 const narrativeCli = join(narrativeCheckout, "bin", "narrative.mjs");
 // Pinned to a commit: the plugin directory refuses launchers that run whatever a branch holds today.
 const NARRATIVE_COMMIT = "07e084fb6dd7052c5cef2f64faf08a357e8ef5e9";
@@ -187,7 +186,7 @@ if (!args.dryRun && existsSync(template)) {
 
 // 4. Ontology kit.
 console.log("\nOntology kit");
-const kitCheckout = resolve(args["ontology-kit"] ?? process.env.ONTOLOGY_KIT_REPO ?? join(homedir(), "RiderProjects", "InternalOntology"));
+const kitCheckout = resolve(args["ontology-kit"] ?? process.env.ONTOLOGY_KIT_REPO ?? join(target, "..", "InternalOntology"));
 const kitInstaller = join(kitCheckout, "bin", "install-ontology.mjs");
 if (!existsSync(kitInstaller)) fail(`ontology kit not found at ${kitCheckout} — pass --ontology-kit <checkout>`);
 run("node", [kitInstaller, "--target", target, "--project-name", args.name, "--default-branch", "main"]);

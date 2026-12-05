@@ -23,8 +23,8 @@ error.
 | Name | What it is | Description |
 | --- | --- | --- |
 | `GitHub` | Repository host and CI | Hosts both this marketplace and every `TargetRepository`. Labels, Actions workflow permissions and branch protection are applied to it through the `gh` CLI. |
-| `ProjectNarrative` | Deterministic, review-first decision history (jamiemitchellconsultants/Narrative) | Installed into a `TargetRepository` by its own installer (local checkout at `~/RiderProjects/Narrative`, falling back to `npx` from GitHub) so its scripts stay current. |
-| `OntologyKit` | The InternalOntology kit: `docs/ontology.ttl` source, generated `docs/ontology.md`, and a CI term check | Installed into a `TargetRepository` by `bin/install-ontology.mjs` from a local checkout (default `~/RiderProjects/InternalOntology`); there is no remote fallback. |
+| `ProjectNarrative` | Deterministic, review-first decision history (jamiemitchellconsultants/Narrative) | Installed into a `TargetRepository` by its own installer (local checkout at `../Narrative` beside the target, falling back to `npx` from GitHub) so its scripts stay current. |
+| `OntologyKit` | The InternalOntology kit: `docs/ontology.ttl` source, generated `docs/ontology.md`, and a CI term check | Installed into a `TargetRepository` by `bin/install-ontology.mjs` from a local checkout (default `../InternalOntology` beside the target); there is no remote fallback. |
 
 ---
 

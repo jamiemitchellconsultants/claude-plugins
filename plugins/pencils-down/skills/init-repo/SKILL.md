@@ -89,8 +89,11 @@ Then verify, all three must pass:
 ```bash
 node scripts/build-ontology.mjs --check
 node scripts/check-ontology-terms.mjs
-node ~/RiderProjects/Narrative/bin/narrative.mjs check
+node ../Narrative/bin/narrative.mjs check
 ```
+
+Without a Narrative checkout beside the repo, run the last check as `npx --yes
+--package=github:jamiemitchellconsultants/Narrative#07e084fb6dd7052c5cef2f64faf08a357e8ef5e9 narrative check`.
 
 ## 4. GitHub settings (only with the user's yes)
 
