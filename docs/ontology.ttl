@@ -14,13 +14,13 @@
 :ProjectNarrative a owl:Class ;
     rdfs:subClassOf kit:ExternalSystem ;
     rdfs:label "ProjectNarrative" ;
-    rdfs:comment "Installed into a `TargetRepository` by its own installer (local checkout at `~/RiderProjects/Narrative`, falling back to `npx` from GitHub) so its scripts stay current." ;
+    rdfs:comment "Installed into a `TargetRepository` by its own installer (local checkout at `../Narrative` beside the target, falling back to `npx` from GitHub) so its scripts stay current." ;
     kit:whatItIs "Deterministic, review-first decision history (jamiemitchellconsultants/Narrative)" .
 
 :OntologyKit a owl:Class ;
     rdfs:subClassOf kit:ExternalSystem ;
     rdfs:label "OntologyKit" ;
-    rdfs:comment "Installed into a `TargetRepository` by `bin/install-ontology.mjs` from a local checkout (default `~/RiderProjects/InternalOntology`); there is no remote fallback." ;
+    rdfs:comment "Installed into a `TargetRepository` by `bin/install-ontology.mjs` from a local checkout (default `../InternalOntology` beside the target); there is no remote fallback." ;
     kit:whatItIs "The InternalOntology kit: `docs/ontology.ttl` source, generated `docs/ontology.md`, and a CI term check" .
 
 :Marketplace a owl:Class ;

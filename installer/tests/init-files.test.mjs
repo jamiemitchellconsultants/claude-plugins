@@ -176,6 +176,24 @@ test("the seeded baseline has no backticked PascalCase", () => {
   assert.deepEqual([...readFileSync(BASELINE, "utf8").matchAll(PASCAL)].map((m) => m[1]), []);
 });
 
+test("by default the Narrative and ontology kit checkouts sit beside the target repo", () => {
+  const parent = mkdtempSync(join(tmpdir(), "side-by-side-"));
+  const dir = join(parent, "Demo");
+  mkdirSync(join(dir, ".git"), { recursive: true });
+  for (const [checkout, file] of [["Narrative", "narrative.mjs"], ["InternalOntology", "install-ontology.mjs"]]) {
+    mkdirSync(join(parent, checkout, "bin"), { recursive: true });
+    writeFileSync(join(parent, checkout, "bin", file), "");
+  }
+  const { NARRATIVE_REPO, ONTOLOGY_KIT_REPO, ...env } = process.env;
+  const result = spawnSync(process.execPath, [
+    SCRIPT, "--target", dir, "--name", "Demo", "--description", "A demo", "--owner", "someone", "--stack", "none", "--dry-run",
+  ], { encoding: "utf8", env });
+  const output = `${result.stdout}${result.stderr}`;
+  assert.equal(result.status, 0, output);
+  assert.ok(output.includes(`$ node ${join(parent, "Narrative", "bin", "narrative.mjs")} install`), output);
+  assert.ok(output.includes(`$ node ${join(parent, "InternalOntology", "bin", "install-ontology.mjs")} --target`), output);
+});
+
 test("without a Narrative checkout, npx runs Narrative pinned to a commit", () => {
   const dir = repo();
   const result = initFiles(

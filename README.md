@@ -94,7 +94,7 @@ them.
 ## Dependencies
 
 `init-repo` runs the Narrative and ontology-kit installers so their scripts stay current. It looks
-for checkouts at `~/RiderProjects/Narrative` and `~/RiderProjects/InternalOntology`; pass
+for checkouts beside the target repository (`../Narrative` and `../InternalOntology`); pass
 `--narrative` / `--ontology-kit` to point elsewhere. Narrative falls back to `npx` from GitHub,
 pinned to a commit.
 
